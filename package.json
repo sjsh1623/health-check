@@ -1,0 +1,12 @@
+{
+  "name": "health-check",
+  "version": "1.0.0",
+  "description": "Deployment health check monitor for detecting transient failures",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "health-monitor.js",
+  "scripts": {
+    "start": "node health-monitor.js"
+  }
+}
