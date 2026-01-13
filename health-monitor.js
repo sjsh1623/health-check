@@ -5,11 +5,11 @@ const https = require('https');
 const fs = require('fs');
 const path = require('path');
 
-// Configuration
-const TARGET_URL = 'https://release.morningmate.com/health.jsp';
-const INTERVAL_MS = 1000;
-const TIMEOUT_MS = 5000;
-const LOG_FILE = path.join(__dirname, 'health-monitor.jsonl');
+// Configuration from environment variables
+const TARGET_URL = process.env.HEALTH_CHECK_URL || 'https://release.morningmate.com/health.jsp';
+const INTERVAL_MS = parseInt(process.env.HEALTH_CHECK_INTERVAL_MS, 10) || 1000;
+const TIMEOUT_MS = parseInt(process.env.HEALTH_CHECK_TIMEOUT_MS, 10) || 5000;
+const LOG_FILE = process.env.HEALTH_CHECK_LOG_FILE || path.join(__dirname, 'health-monitor.jsonl');
 
 // Parse the target URL
 const url = new URL(TARGET_URL);
